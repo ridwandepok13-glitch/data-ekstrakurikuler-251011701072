@@ -1,0 +1,6 @@
+kind: wasmer.io/App.v0
+owner: ridwandepok13-glitch
+name: data-ekstrakurikuler-251011701072
+package: .
+scaling:
+  mode: single_concurrency
