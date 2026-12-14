@@ -4,3 +4,15 @@ name: data-ekstrakurikuler-251011701072
 package: .
 scaling:
   mode: single_concurrency
+
+jobs:
+  - name: migrate-database
+    trigger: pre-deployment
+    timeout: 10m
+    action:
+      execute:
+        command: php
+        cli_args:
+          - artisan
+          - migrate
+          - --force
