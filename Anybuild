@@ -8,7 +8,6 @@ config = laravel_config(
     composer_enable = True,
     composer_build_script = "post-update-cmd",
     node_package_manager = "npm",
-    node_build_command = "npm run build",
 )
 
 build = laravel_build(config)
@@ -17,4 +16,7 @@ laravel_serve(
     config,
     build,
     name = "data-ekstrakurikuler-251011701072",
+    build_pre = [
+        copy(".", "/app"),
+    ],
 )
