@@ -8,10 +8,6 @@ config = laravel_config(
     composer_enable = True,
     composer_build_script = "post-update-cmd",
     node_package_manager = "npm",
-    commands = {
-        "start": "php -S 0.0.0.0:8080 -t public",
-        "after_deploy": "true",
-    },
 )
 
 build = laravel_build(config)
@@ -23,4 +19,8 @@ laravel_serve(
     build_pre = [
         copy(".", "/app"),
     ],
+    commands = {
+        "start": "php -S 0.0.0.0:8080 -t public",
+        "after_deploy": "bash -c 'exit 0'",
+    },
 )
