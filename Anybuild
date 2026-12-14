@@ -1,0 +1,20 @@
+load("//anybuild/tools:laravel.bzl", "laravel_build", "laravel_config", "laravel_serve")
+
+config = laravel_config(
+    schema = 1,
+    php_version = "8.3",
+    php_framework = "laravel",
+    php_public_dir = "public",
+    composer_enable = True,
+    composer_build_script = "post-update-cmd",
+    node_package_manager = "npm",
+    node_build_command = "npm run build",
+)
+
+build = laravel_build(config)
+
+laravel_serve(
+    config,
+    build,
+    name = "data-ekstrakurikuler-251011701072",
+)
