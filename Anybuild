@@ -19,8 +19,4 @@ laravel_serve(
     build_pre = [
         copy(".", "/app"),
     ],
-    commands = {
-        "start": "php -S 0.0.0.0:8080 -t public",
-        "after_deploy": "bash -c 'exit 0'",
-    },
 )
